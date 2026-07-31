@@ -18,8 +18,8 @@ AI 生成的文字有可识别的模式：空泛评价、模板化结构、代�
 ### 作为 opencode skill
 
 ```bash
-# 复制到全局 skill 目录
-cp -r deai ~/.config/opencode/skills/deai
+# 链接到全局 skill 目录（用软连接，仓库改动即时生效，无需重新复制）
+ln -s "$PWD" ~/.config/opencode/skills/deai
 ```
 
 在对话中触发：`/deai` 或让 opencode 自动识别"去除 AI 痕迹""humanize"等意图。
