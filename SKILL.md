@@ -14,7 +14,7 @@ allowed-tools:
   - Glob
   - Grep
 metadata:
-  trigger: 去除AI痕迹、humanize、改写文案、让文字像人写的
+  trigger: 去除AI痕迹、humanize、改写文案、让文字像人写的、个人风格化
 ---
 
 # deai — 去除 AI 写作痕迹
