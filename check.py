@@ -76,6 +76,80 @@ FLOATING_PASSIVE = [
     "实现了提升", "进行了重构", "进行了优化", "进行了调整",
 ]
 
+# ===== 宏大开场 =====
+GRAND_OPENING = [
+    "在当今", "众所周知", "自古以来", "科技日新月异", "信息爆炸的时代",
+    "蓬勃发展的浪潮", "当我们谈论", "日新月异的今天", "自从人类文明诞生",
+]
+
+# ===== 强调虚壳 =====
+EMPH_SHELL = [
+    "值得注意的是", "不得不说", "毫无疑问", "不容忽视", "我们必须认识到",
+    "需要明白的是", "需要指出的是", "必须承认", "客观来讲", "客观地说",
+    "让我们正视", "坦白说", "毋庸置疑",
+]
+
+# ===== 互联网黑话（弱信号） =====
+BUZZWORDS = [
+    "打通", "跑通", "沉淀", "复盘", "拉齐", "拉通", "闭环", "引爆",
+    "撬动", "加持", "加码", "心智", "链路", "漏斗", "增长飞轮",
+    "第一性原理", "认知差", "生态位", "护城河", "破圈", "出圈",
+    "入局", "破局", "躺平", "风口", "赛道", "痛点", "爽点", "痒点",
+]
+
+# ===== 鸡汤收尾 =====
+CHICKEN_SOUP = [
+    "未来可期", "道阻且长", "行而不辍", "不负韶华", "心之所向",
+    "素履以往", "山高水长", "来日方长", "向阳而生", "奔赴山海",
+    "共创美好", "携手前行", "你值得拥有", "永远在路上", "致敬每一位",
+]
+
+# ===== 假亲切称呼 =====
+FAKE_FRIENDLY = [
+    "家人们", "宝子们", "宝宝们", "各位看官", "各位老铁",
+    "小伙伴们", "亲爱的读者", "亲爱的朋友", "你我皆是",
+]
+
+# ===== 高频 AI 成语 =====
+AI_IDIOMS = [
+    "博大精深", "源远流长", "生机勃勃", "欣欣向荣", "蓬勃发展",
+    "日新月异", "与时俱进", "推陈出新", "独树一帜", "独具匠心",
+    "砥砺前行", "攻坚克难", "风雨同舟", "笃行不怠", "勇立潮头",
+]
+
+# ===== 用烂的比喻 =====
+DEAD_METAPHORS = [
+    "双刃剑", "一座桥梁", "的桥梁", "的灯塔", "的基石", "的催化剂",
+    "一面镜子", "不是百米冲刺", "的密码", "的钥匙", "的天花板",
+]
+
+# ===== 名词化动词搭子 =====
+NOMINALIZATION = [
+    "进行优化", "进行改进", "进行分析", "进行调整", "进行排查",
+    "实现增长", "实现突破", "实现转型", "采取措施", "加以改进",
+    "加以解决", "起到作用", "起到一定的推动", "发挥作用",
+]
+
+# ===== 八股连接词 =====
+CONNECTIVES = [
+    "综上所述", "总而言之", "由此可见", "不难看出", "显而易见",
+    "与此同时", "不仅如此", "更重要的是", "在此基础上", "基于此",
+    "概括而言", "首先", "其次", "再者",
+]
+
+# ===== 元评论（自我指涉） =====
+META_COMMENT = [
+    "让我们来", "接下来我将", "接下来我们将", "在本文中", "本文将",
+    "下面我们来看", "下面分几点", "言归正传", "我会先讲",
+]
+
+# ===== 价值判断饱和词 =====
+VALUE_WORDS = [
+    "不可或缺", "影响深远", "意义重大", "举足轻重", "画龙点睛",
+    "锦上添花", "焕然一新", "无可挑剔", "质的飞跃", "翻天覆地",
+    "显著提升", "显著提高", "显著下降",
+]
+
 # ===== 禁止标点 =====
 FORBIDDEN_PUNCT = ["；", "、", "——", "（", "）", "："]
 
@@ -195,6 +269,79 @@ def check_text(text: str) -> list[dict]:
         if w in text:
             idx = text.find(w)
             issues.append({"type": "悬空被动", "word": w, "count": 1, "context": text[max(0, idx-10):idx+15]})
+
+    # 宏大开场
+    for w in GRAND_OPENING:
+        if w in text[:200]:
+            issues.append({"type": "宏大开场", "word": w, "count": 1, "context": text[max(0, text.find(w)-5):text.find(w)+20]})
+
+    # 强调虚壳
+    for w in EMPH_SHELL:
+        if w in text:
+            idx = text.find(w)
+            issues.append({"type": "强调虚壳", "word": w, "count": 1, "context": text[max(0, idx-5):idx+18]})
+
+    # 互联网黑话（弱信号）
+    for w in BUZZWORDS:
+        count = text.count(w)
+        if count:
+            idx = text.find(w)
+            issues.append({"type": "互联网黑话", "word": w, "count": count, "context": text[max(0, idx-10):idx+12]})
+
+    # 鸡汤收尾
+    for w in CHICKEN_SOUP:
+        if w in text:
+            idx = text.find(w)
+            issues.append({"type": "鸡汤收尾", "word": w, "count": 1, "context": text[max(0, idx-10):idx+12]})
+
+    # 假亲切称呼
+    for w in FAKE_FRIENDLY:
+        if w in text:
+            idx = text.find(w)
+            issues.append({"type": "假亲切称呼", "word": w, "count": 1, "context": text[max(0, idx-5):idx+12]})
+
+    # 高频 AI 成语
+    idiom_hits = [w for w in AI_IDIOMS if w in text]
+    if len(idiom_hits) >= 2:
+        issues.append({"type": "成语堆砌", "word": " ".join(idiom_hits), "count": len(idiom_hits), "context": "同类成语>=2 才报"})
+
+    # 用烂的比喻
+    for w in DEAD_METAPHORS:
+        if w in text:
+            idx = text.find(w)
+            issues.append({"type": "烂比喻", "word": w, "count": 1, "context": text[max(0, idx-12):idx+12]})
+
+    # 名词化动词搭子
+    for w in NOMINALIZATION:
+        if w in text:
+            idx = text.find(w)
+            issues.append({"type": "名词化搭子", "word": w, "count": 1, "context": text[max(0, idx-8):idx+15]})
+
+    # 八股连接词
+    for w in CONNECTIVES:
+        count = text.count(w)
+        if count:
+            idx = text.find(w)
+            issues.append({"type": "八股连接词", "word": w, "count": count, "context": text[max(0, idx-8):idx+12]})
+
+    # 元评论
+    for w in META_COMMENT:
+        if w in text:
+            idx = text.find(w)
+            issues.append({"type": "元评论", "word": w, "count": 1, "context": text[max(0, idx-5):idx+15]})
+
+    # 价值判断饱和词
+    for w in VALUE_WORDS:
+        if w in text:
+            idx = text.find(w)
+            issues.append({"type": "价值饱和词", "word": w, "count": 1, "context": text[max(0, idx-10):idx+12]})
+
+    # AI 高频词（弱信号）
+    for w in AI高频词:
+        count = text.count(w)
+        if count:
+            idx = text.find(w)
+            issues.append({"type": "AI高频词", "word": w, "count": count, "context": text[max(0, idx-10):idx+12]})
 
     return issues
 
