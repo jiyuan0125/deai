@@ -19,7 +19,7 @@ from pathlib import Path
 EMPTY_WORDS = [
     "没什么问题", "没什么大毛病", "还行", "不错", "可以了", "没什么缺口",
     "控制得不错", "做得够", "做得不错", "挺好的", "没什么好说的",
-    "没什么好额外说的", "没什么大问题", "整体来说", "总体来说",
+    "没什么好额外说的", "没什么大问题", "整体来说", "总体来说", "总的来说",
     "值得肯定", "值得一提", "没出什么状况",
 ]
 
@@ -50,6 +50,30 @@ AI高频词 = [
     "此外", "与……保持一致", "至关重要", "强调", "持久的",
     "增强", "培养", "获得", "相互作用", "格局",
     "关键性的", "展示", "织锦", "证明", "宝贵的", "充满活力的",
+    "赋能", "抓手", "深耕", "颗粒度", "底层逻辑", "重塑",
+    "助力", "擘画", "绘就", "保驾护航", "行稳致远", "提质增效",
+]
+
+# ===== 段尾金句（弱信号，聚类才拦截） =====
+GOLDEN_SUFFIX = [
+    "这就是", "归根结底", "归根到底", "说到底",
+]
+
+# ===== 无人称对线（弱信号） =====
+NO_OPONENT = [
+    "不可否认", "诚然", "有人可能会说", "或许有人认为", "毋庸置疑",
+]
+
+# ===== 聊天残留 =====
+CHAT_RESIDUE = [
+    "好的，以下是", "以下是总结", "希望对您有帮助", "希望对你有帮助",
+    "如果需要可以进一步", "我可以继续深入", "如果还有其他需要",
+]
+
+# ===== 悬空被动 =====
+FLOATING_PASSIVE = [
+    "对其进行了", "得到了提升", "得到了优化", "得到了改进",
+    "实现了提升", "进行了重构", "进行了优化", "进行了调整",
 ]
 
 # ===== 禁止标点 =====
@@ -147,6 +171,30 @@ def check_text(text: str) -> list[dict]:
     spaces = re.findall(r'[a-zA-Z0-9_)]\s+[\u4e00-\u9fff]|[\u4e00-\u9fff]\s+[a-zA-Z0-9_(]', text)
     if spaces:
         issues.append({"type": "中英文间距", "word": "", "count": len(spaces), "context": ""})
+
+    # 段尾金句（弱信号）
+    for w in GOLDEN_SUFFIX:
+        if w in text:
+            idx = text.find(w)
+            issues.append({"type": "段尾金句", "word": w, "count": 1, "context": text[max(0, idx-10):idx+15]})
+
+    # 无人称对线（弱信号）
+    for w in NO_OPONENT:
+        if w in text:
+            idx = text.find(w)
+            issues.append({"type": "无人称对线", "word": w, "count": 1, "context": text[max(0, idx-10):idx+15]})
+
+    # 聊天残留
+    for w in CHAT_RESIDUE:
+        if w in text:
+            idx = text.find(w)
+            issues.append({"type": "聊天残留", "word": w, "count": 1, "context": text[max(0, idx-5):idx+18]})
+
+    # 悬空被动
+    for w in FLOATING_PASSIVE:
+        if w in text:
+            idx = text.find(w)
+            issues.append({"type": "悬空被动", "word": w, "count": 1, "context": text[max(0, idx-10):idx+15]})
 
     return issues
 
