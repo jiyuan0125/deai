@@ -131,10 +131,11 @@ NOMINALIZATION = [
 ]
 
 # ===== 八股连接词 =====
+# "最后"带逗号入表：连接词用法自带逗号，裸"最后"会误杀"最后期限"
 CONNECTIVES = [
     "综上所述", "总而言之", "由此可见", "不难看出", "显而易见",
     "与此同时", "不仅如此", "更重要的是", "在此基础上", "基于此",
-    "概括而言", "首先", "其次", "再者",
+    "概括而言", "首先", "其次", "再者", "最后，",
 ]
 
 # ===== 元评论（自我指涉） =====
@@ -242,7 +243,7 @@ def check_text(text: str) -> list[dict]:
         issues.append({"type": "满分结尾", "word": "满分", "count": 1, "context": text[-20:]})
 
     # 中英文间距
-    spaces = re.findall(r'[a-zA-Z0-9_)]\s+[\u4e00-\u9fff]|[\u4e00-\u9fff]\s+[a-zA-Z0-9_(]', text)
+    spaces = re.findall(r'[a-zA-Z0-9_)][ \t]+[\u4e00-\u9fff]|[\u4e00-\u9fff][ \t]+[a-zA-Z0-9_(]', text)
     if spaces:
         issues.append({"type": "中英文间距", "word": "", "count": len(spaces), "context": ""})
 

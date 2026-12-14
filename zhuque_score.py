@@ -6,7 +6,7 @@
   cat file | python3 zhuque_score.py -          # 从 stdin 读单篇
   python3 zhuque_score.py <file> --json         # 原始 JSON
 
-输出: 每篇的 AI 占比、疑似占比、整体置信度、逐段标注。
+输出: 每篇的 AI 占比、疑似占比、整体置信度、额度扣减、逐段标注。
 Key 从 ~/.config/zhuque/key 读取（600 权限），勿提交进仓库。
 """
 
@@ -43,6 +43,9 @@ def report(name: str, d: dict) -> str:
     human = ratio.get("0", 0)
     conf = d.get("softmax_confidence")
     lines = [f"[{name}] AI {ai:.0%} / 疑似 {susp:.0%} / 人工 {human:.0%} | 置信度 {conf}"]
+    quota = d.get("makers_models_usage", {}).get("total_tokens")
+    if quota is not None:
+        lines.append(f"    额度扣减 {quota} token")
     for seg in d.get("segment_labels", []):
         lab = LABEL_NAME.get(str(seg.get("label")), str(seg.get("label")))
         pos = seg.get("position", ["", ""])
