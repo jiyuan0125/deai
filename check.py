@@ -171,6 +171,24 @@ PROCESS_PATTERNS = [
     "模型跑了", "模型补了",
 ]
 
+# 汉字年码（纹理三禁之一，题面禁「二〇二六」类写法）
+CN_DIGITS = "零一二三四五六七八九"
+
+
+def find_year_codes(text: str) -> list[str]:
+    hits = []
+    i = text.find("二〇")
+    while i != -1:
+        j = i + 2
+        n = 0
+        while j < len(text) and n < 2 and text[j] in CN_DIGITS:
+            j += 1
+            n += 1
+        if n >= 1 and j < len(text) and text[j] == "年":
+            hits.append(text[i:j + 1])
+        i = text.find("二〇", j)
+    return hits
+
 
 def check_text(text: str) -> list[dict]:
     """扫描文本，返回问题列表"""
@@ -226,6 +244,11 @@ def check_text(text: str) -> list[dict]:
             idx = text.find(w)
             context = text[max(0, idx-10):idx+len(w)+10]
             issues.append({"type": "过程描述", "word": w, "count": 1, "context": context})
+
+    # 汉字年码（纹理三禁）
+    for yh in find_year_codes(text):
+        idx = text.find(yh)
+        issues.append({"type": "汉字年码", "word": yh, "count": 1, "context": text[max(0, idx-10):idx+15]})
 
     # 重复句
     sents = [s.strip() for s in text.replace("，", "。").split("。") if len(s.strip()) > 8]
