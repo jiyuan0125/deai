@@ -15,14 +15,13 @@ AI 生成的文字有可识别的模式：空泛评价、模板化结构、代�
 
 ## 安装
 
-### 作为 opencode skill
+把本目录软链接到所用环境的全局 skills 目录，仓库改动即时生效：
 
 ```bash
-# 链接到全局 skill 目录（用软连接，仓库改动即时生效，无需重新复制）
-ln -s "$PWD" ~/.config/opencode/skills/deai
+ln -s "$PWD" /path/to/skills/deai
 ```
 
-在对话中触发：`/deai` 或让 opencode 自动识别"去除 AI 痕迹""humanize"等意图。
+在对话中触发：`/deai` 或让环境自动识别"去除 AI 痕迹""humanize"等意图。
 
 ### 直接使用
 
