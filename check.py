@@ -175,7 +175,7 @@ PROCESS_PATTERNS = [
     "模型跑了", "模型补了",
 ]
 
-# 题面的汉字年码提示，是否改格式由交付口径决定
+# 题面的汉字年码提示，平台禁用时须修，不按判分器读数豁免
 CN_DIGITS = "零一二三四五六七八九"
 
 
@@ -249,7 +249,7 @@ def check_text(text: str) -> list[dict]:
             context = text[max(0, idx-10):idx+len(w)+10]
             issues.append({"type": "过程描述", "word": w, "count": 1, "context": context})
 
-    # 汉字年码（纹理三禁）
+    # 汉字年码，独立于外部判分
     for yh in find_year_codes(text):
         idx = text.find(yh)
         issues.append({"type": "汉字年码", "word": yh, "count": 1, "context": text[max(0, idx-10):idx+15]})
