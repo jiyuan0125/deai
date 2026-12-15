@@ -30,7 +30,7 @@ metadata:
 
 - 技术文档或代码评审，读[技术文档与代码评审](references/technical-writing.md)。
 - 题面、附件或评分标准，读[出题构造面](references/task-construction.md)，不套个人语域。
-- 个人风格、短评论、条目、教程、投标、标注评语或周刊固定件，读[语域参照](ruanyifeng-style/SKILL.md)，只取对应文体。
+- 个人风格、短评论、条目、教程、投标、标注评语或周刊固定件，读[语域参照](ruanyifeng-style/语域参照.md)，只取对应文体。
 
 ---
 
