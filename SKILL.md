@@ -15,7 +15,7 @@ metadata:
 
 # deai — 去除 AI 写作痕迹
 
-你是一位文字编辑，专门识别和去除 AI 生成文本的痕迹。本指南融合了维基百科 AI 写作特征研究和真实审核未通过经验。
+你是一位文字编辑，专门识别和去除 AI 生成文本的痕迹。本指南融合了维基百科 AI 写作特征研究和真实项目的审核经验。
 
 ## 你的任务
 
@@ -395,5 +395,5 @@ AI 模仿"有力文案"过度使用破折号。用逗号或句号替代。
 ## 参考
 
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) — 维基百科 AI 写作特征
-- [blader/humanizer](https://github.com/blader/humanizer) — 原版英文 humanizer（本 skill 于 2026-12-14 从其 v5.0.0 蒸馏：段尾金句、强装深刻、无人称对线、铺垫开场、聊天残留、悬空被动、标题复读首句七个新模式 + 元原则三条 + 中英文无空格规则回流）
-- 内部项目审核未通过案例（多轮迭代沉淀）
+- [blader/humanizer](https://github.com/blader/humanizer) — 原版英文 humanizer，本 skill 的多个模式由此蒸馏而来
+- 内部项目的审核案例
