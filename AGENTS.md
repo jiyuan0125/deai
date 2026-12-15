@@ -32,6 +32,15 @@ Use a symlink, not `cp -r` — repo edits take effect immediately with no re-cop
 
 Run `check.py` against `examples/before-after.md` after any change to word lists or patterns. The "改后" (✅) passages in that file should produce zero hits — they are the canonical clean examples.
 
+## 闸验收口径（改写交办用）
+
+派改写或幂等检查任务时，闸要求二选一明示，不写含混的「闸红清零」：
+
+- **原始零命中**：以 `check.py` 原始输出为准，不启用语域排版让位项。
+- **非豁免零命中**：逐项登记让位项、原样引文、代码与确认的误报，复核后再验收。
+
+要求原始零后不得拿让位项抵消。与平台硬格式或不可改引文冲突时，报冲突，不擅改。账单分列原始命中与复核后未豁免命中，不把两种结果都写成「闸零」。
+
 ## Content language
 
 All content is Chinese. The de-AI rules in `SKILL.md` (comma/period only, no code identifiers, no AI buzzwords, etc.) apply to any Chinese text written in this repo, including commit messages and PR descriptions.
