@@ -9,8 +9,8 @@
 `check.py` is **stdlib-only** — no venv, no `pip install`:
 
 ```bash
-python3 check.py examples/before-after.md          # text report
-python3 check.py examples/before-after.md --format json
+python3 check.py tests/before-after.md          # text report
+python3 check.py tests/before-after.md --format json
 cat some_text.md | python3 check.py -               # stdin
 ```
 
