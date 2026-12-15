@@ -35,7 +35,6 @@ ln -s "$PWD" ~/.config/opencode/skills/deai
 | `SKILL.md` | 通用写作指南和选读入口 |
 | `references/` | 按需读的技术文档、代码评审及出题规则 |
 | `check.py` | 自动检测脚本（扫禁止词、标点、重复、同质化） |
-| `tests/before-after.md` | 机器闸回归基准，改前改后对照 |
 
 ## 核心规则速查
 
