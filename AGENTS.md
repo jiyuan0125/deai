@@ -16,7 +16,7 @@ cat some_text.md | python3 check.py -               # stdin
 
 ## The one thing to get right
 
-**`SKILL.md` is the authoritative rules source. `check.py` mirrors those rules as code.** The word lists in `check.py` (`EMPTY_WORDS`, `AI_WORDS`, `PRONOUNS`, `GENERIC_CONCLUSIONS`, `FORBIDDEN_PUNCT`, `CODE_ID_PATTERNS`, `PROCESS_PATTERNS`) must stay in sync with the corresponding sections in `SKILL.md`. Editing one without the other creates a mismatch between what the guide teaches and what the scanner enforces.
+**`SKILL.md` is the authoritative entry point. `check.py` mirrors the rules as code.** Keep `EMPTY_WORDS`, `AI_WORDS`, `PRONOUNS`, `GENERIC_CONCLUSIONS`, and `FORBIDDEN_PUNCT` in sync with `SKILL.md`. The linked `references/technical-writing.md` owns the guidance for `CODE_ID_PATTERNS` and `PROCESS_PATTERNS`; `references/task-construction.md` owns the Chinese year-code rule. Update the relevant guide and scanner together when a rule changes. The scanner is stdlib-only and does not load or route reference files.
 
 ## Publishing
 

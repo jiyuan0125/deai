@@ -5,6 +5,10 @@
   python3 check.py <file>
   python3 check.py <file> --format json
   cat text.md | python3 check.py -
+
+通用词表与标点镜像 SKILL.md。代码标识符和过程规则见
+references/technical-writing.md，题面汉字年码见 references/task-construction.md。
+本脚本固定扫描，不读取参考文件，不按文体切换规则。
 """
 
 import argparse
