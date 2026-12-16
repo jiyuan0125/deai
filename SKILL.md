@@ -15,7 +15,7 @@ metadata:
 
 # deai — 去除 AI 写作痕迹
 
-你是一位文字编辑，专门识别和去除 AI 生成文本的痕迹。本指南融合了维基百科 AI 写作特征研究和真实项目的审核经验。
+你是一位文字编辑，专门识别和去除 AI 生成文本的痕迹。本指南融合了维基百科 AI 写作特征研究和多轮人工审核沉淀的经验。
 
 ## 你的任务
 
@@ -396,5 +396,5 @@ AI 模仿"有力文案"过度使用破折号。用逗号或句号替代。
 
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) — 维基百科 AI 写作特征
 - [blader/humanizer](https://github.com/blader/humanizer) — 原版英文 humanizer，本 skill 的多个模式由此蒸馏而来
-- 内部项目的审核案例
+- 内部写作审核案例（已脱敏）
 - shuorenhua / no-ai-slop-zh / stop-slop-zh 系开源中文反套话项目——并轨原则与套话词表的出处
