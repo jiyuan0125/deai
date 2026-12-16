@@ -41,6 +41,19 @@ PRONOUNS = [
     "调用方", "观察者", "评测者", "接收方", "审查者",
 ]
 
+# ===== 动词自然度提示（弱信号，命中人工复核） =====
+# 审核单位是动词短语，机器只覆盖文言可能补语子类（V得动、V不住一类）；
+# 紧缩式短语（全给出、全列出，单字副词压双字动词）机器查不了，靠出声读。
+# 刻意不收 找、查、开、做、用、写、看、说 等常用动词，它们的可能补语是日常用法。
+POTENTIAL_VERBS = [
+    "翻", "兜", "扛", "顶", "撑", "啃", "拽", "撬", "盘", "掂",
+    "抖", "晃", "闯", "游", "爬", "咬", "熬",
+]
+POTENTIAL_COMPLEMENTS = [
+    "得动", "不动", "得出", "不出", "得来", "不来",
+    "得起", "不起", "得住", "不住", "得了", "不了", "得上", "不上",
+]
+
 # ===== 通用 AI 总结腔 =====
 GENERIC_CONCLUSIONS = [
     "约束遵守这件事", "整体信息量", "不会引入不可控",
@@ -213,6 +226,18 @@ def check_text(text: str) -> list[dict]:
             idx = text.find(w)
             context = text[max(0, idx-10):idx+len(w)+10]
             issues.append({"type": "AI语气", "word": w, "count": count, "context": context})
+
+    # 动词自然度（弱信号：物理化动词加可能补语，提示复核，不自动判红）
+    verb_hits = []
+    for v in POTENTIAL_VERBS:
+        for c in POTENTIAL_COMPLEMENTS:
+            w = v + c
+            n = text.count(w)
+            if n:
+                verb_hits.append(w)
+    if verb_hits:
+        issues.append({"type": "动词自然度", "word": "、".join(verb_hits),
+                       "count": len(verb_hits), "context": ""})
 
     # 身份代称
     for w in PRONOUNS:
