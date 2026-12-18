@@ -1,0 +1,39 @@
+{
+  "说明": "deai 必读件路由表。单一事实源：人读表和程序都从本文件取值，不在代码里另写一套。路由维度＝交付用途；用途不明或混合交付未拆开时，程序输出停诊提示，不静默套通用域。",
+  "routes": {
+    "交办": {
+      "适用": "题面、任务书、正式交办文字",
+      "files": ["SKILL.md", "references/task-construction.md"]
+    },
+    "附件": {
+      "适用": "题面构造附件的业务正文",
+      "files": ["SKILL.md", "references/task-construction.md"]
+    },
+    "评分标准": {
+      "适用": "判分点、评分口径文字",
+      "files": ["SKILL.md", "references/task-construction.md"]
+    },
+    "查值件": {
+      "适用": "产品指南、参考页",
+      "files": ["SKILL.md", "references/technical-writing.md"]
+    },
+    "按序操作件": {
+      "适用": "教程、操作手册、排障记录",
+      "files": ["SKILL.md", "references/technical-writing.md"]
+    },
+    "评审件": {
+      "适用": "代码评审、产物评价",
+      "files": ["SKILL.md", "references/technical-writing.md"]
+    },
+    "语域参照": {
+      "适用": "获授权使用个人语域参照的交付",
+      "files": ["SKILL.md", "references/ruanyifeng-style/语域参照.md"],
+      "前置": "须先核授权范围"
+    }
+  },
+  "通用兜底": {
+    "files": ["SKILL.md"],
+    "提示": "用途不明时停在只读诊断，先向用户确认交付用途与角色，不静默套通用域动手。"
+  },
+  "装载记录": "装载记录/ledger.jsonl"
+}

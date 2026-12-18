@@ -21,7 +21,7 @@ LABEL_NAME = {"0": "人工", "1": "AI", "2": "疑似AI"}
 
 
 def score_text(text: str) -> dict:
-    key = open(KEY_PATH, encoding="utf-8").read().strip()
+    key = os.environ.get("ZHUQUE_KEY") or open(KEY_PATH, encoding="utf-8").read().strip()
     body = json.dumps({"text": text, "is_merge": False}).encode("utf-8")
     req = urllib.request.Request(
         ENDPOINT,

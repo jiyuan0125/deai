@@ -30,7 +30,7 @@ Use a symlink, not `cp -r` — repo edits take effect immediately with no re-cop
 
 ## Verifying changes
 
-Run `check.py` against `examples/before-after.md` after any change to word lists or patterns. The "改后" (✅) passages in that file should produce zero hits — they are the canonical clean examples.
+Run `check.py` against `tests/before-after.md` after any change to word lists or patterns. The "改后" (✅) passages in that file should produce zero hits — they are the canonical clean examples.
 
 ## 闸验收口径（改写交办用）
 
